@@ -1,0 +1,6 @@
+{
+  "name": "Odia Barajatri Nacha",
+  "description": "Nostalgic retro Odia wedding procession DJ truck dance party experience with interactive sounds, fireworks, music visualizer, and retro popups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
