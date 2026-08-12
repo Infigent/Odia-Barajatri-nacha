@@ -28,10 +28,42 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
   const [volume, setVolume] = useState(100);
   const [useYoutubeMode, setUseYoutubeMode] = useState(true);
   const [trackTitle, setTrackTitle] = useState(YOUTUBE_BARAJATRI_VIDEOS[0].title);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [isSeeking, setIsSeeking] = useState(false);
 
   const playerRef = useRef<any>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animFrameRef = useRef<number | null>(null);
+
+  // Poll current time and duration from YouTube Player
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (playerRef.current && typeof playerRef.current.getCurrentTime === 'function') {
+        try {
+          const cur = playerRef.current.getCurrentTime() || 0;
+          const dur = playerRef.current.getDuration() || 0;
+          if (!isSeeking) {
+            setCurrentTime(cur);
+          }
+          if (dur > 0) {
+            setDuration(dur);
+          }
+        } catch (e) {
+          // ignore YouTube API ready state glitches
+        }
+      }
+    }, 500);
+
+    return () => clearInterval(interval);
+  }, [isSeeking]);
+
+  const formatTime = (seconds: number) => {
+    if (isNaN(seconds) || seconds < 0) return '00:00';
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+  };
 
   // Load YouTube IFrame API and initialize player
   useEffect(() => {
@@ -288,6 +320,42 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
         {/* Equalizer Visualizer */}
         <div className="relative w-full overflow-hidden rounded border border-gray-800">
           <canvas ref={canvasRef} className="block w-full h-12" />
+        </div>
+
+        {/* Interactive Seek Bar / Scrubber */}
+        <div className="flex flex-col gap-1 pt-1.5 border-t border-gray-800">
+          <div className="flex items-center justify-between text-[11px] font-mono text-cyan-300 font-bold">
+            <span>⏱️ {formatTime(currentTime)}</span>
+            <span className="text-gray-400 text-[10px] tracking-wider">SEEK / SCRUBBER</span>
+            <span>{formatTime(duration)}</span>
+          </div>
+          <input
+            type="range"
+            min="0"
+            max={duration || 100}
+            step="1"
+            value={currentTime}
+            onMouseDown={() => setIsSeeking(true)}
+            onTouchStart={() => setIsSeeking(true)}
+            onChange={(e) => {
+              setCurrentTime(Number(e.target.value));
+            }}
+            onMouseUp={(e) => {
+              setIsSeeking(false);
+              const newTime = Number((e.target as HTMLInputElement).value);
+              if (playerRef.current && typeof playerRef.current.seekTo === 'function') {
+                playerRef.current.seekTo(newTime, true);
+              }
+            }}
+            onTouchEnd={(e) => {
+              setIsSeeking(false);
+              const newTime = Number((e.target as HTMLInputElement).value);
+              if (playerRef.current && typeof playerRef.current.seekTo === 'function') {
+                playerRef.current.seekTo(newTime, true);
+              }
+            }}
+            className="w-full h-2 accent-yellow-400 bg-gray-800 rounded cursor-pointer"
+          />
         </div>
       </div>
 

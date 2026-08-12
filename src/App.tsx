@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { fetchAndIncrementVisitorCount } from './utils/visitorCounter';
 import { SplashScreen } from './components/SplashScreen';
 import { MarqueeTicker } from './components/MarqueeTicker';
 import { DJTruckScene } from './components/DJTruckScene';
@@ -18,6 +19,7 @@ export default function App() {
   const [activeNotification, setActiveNotification] = useState<string | null>(null);
   const [currentTrackTitle, setCurrentTrackTitle] = useState('SAMBALPURI NON-STOP REMIX');
   const [currentTime, setCurrentTime] = useState('');
+  const [visitorCount, setVisitorCount] = useState<number>(8492);
 
   // Modal Window States
   const [isGuestbookOpen, setIsGuestbookOpen] = useState(false);
@@ -35,6 +37,11 @@ export default function App() {
     };
     updateClock();
     const interval = setInterval(updateClock, 1000);
+
+    fetchAndIncrementVisitorCount().then((count) => {
+      setVisitorCount(count);
+    });
+
     return () => clearInterval(interval);
   }, []);
 
@@ -239,7 +246,7 @@ export default function App() {
 
           <div className="flex items-center gap-4 text-[11px]">
             <span className="rounded border border-gray-700 bg-black px-2 py-1 font-bold text-yellow-400">
-              VISITOR NO: 0084921
+              VISITOR NO: {String(visitorCount).padStart(7, '0')}
             </span>
             <span className="rounded border border-gray-700 bg-black px-2 py-1 font-bold text-cyan-400">
               SOUND: 10000W BASS
