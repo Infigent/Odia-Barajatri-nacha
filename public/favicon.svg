@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
+  <rect width="64" height="64" rx="14" fill="#0f0f1b"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#ff0055" stroke-width="2"/>
+  
+  <!-- DJ Speaker / Disc -->
+  <circle cx="32" cy="32" r="22" fill="#18182c" stroke="#00f0ff" stroke-width="2"/>
+  <circle cx="32" cy="32" r="14" fill="#10101f" stroke="#ffaa00" stroke-width="2"/>
+  <circle cx="32" cy="32" r="6" fill="#ff0055"/>
+  <circle cx="32" cy="32" r="2" fill="#ffffff"/>
+  
+  <!-- Sound wave notes / accents -->
+  <path d="M 12 32 A 20 20 0 0 1 20 18" fill="none" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 52 32 A 20 20 0 0 1 44 46" fill="none" stroke="#ffaa00" stroke-width="3" stroke-linecap="round"/>
+</svg>
