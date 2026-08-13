@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { fetchAndIncrementVisitorCount } from './utils/visitorCounter';
 import { SplashScreen } from './components/SplashScreen';
 import { MarqueeTicker } from './components/MarqueeTicker';
@@ -345,6 +346,7 @@ export default function App() {
         isOpen={isYoutubeOpen}
         onClose={() => setIsYoutubeOpen(false)}
       />
+      <Analytics />
     </div>
   );
 }
